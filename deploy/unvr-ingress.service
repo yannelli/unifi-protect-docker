@@ -1,0 +1,14 @@
+[Unit]
+Description=Block unsolicited internet traffic to UniFi Protect sockets
+Requires=unvr.slice
+After=unvr.slice nftables.service
+Before=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /etc/unvr-ingress.nft
+ExecReload=/usr/sbin/nft -f /etc/unvr-ingress.nft
+
+[Install]
+WantedBy=multi-user.target

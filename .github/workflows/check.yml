@@ -1,0 +1,21 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check source, package locks and Compose profiles (no vendor inputs)
+        run: sh check.sh
+      - name: Check the Git distribution
+        run: |
+          git diff --check $(git hash-object -t tree /dev/null) HEAD
+          if git ls-files | grep -Ei '(^|/)(files/|firmware/|\.env$|lan\.conf$|.*\.(bin|deb|ext4|img|key|pem|so|ubv|mp4|tar|gz|zip)$)'; then
+            echo 'Unexpected private or generated file in the Git distribution.' >&2
+            exit 1
+          fi

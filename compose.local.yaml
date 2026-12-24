@@ -1,0 +1,100 @@
+services:
+  unifi-protect:
+    image: local/unifi-protect:5.1.33-7.4.119-nfs2
+    pull_policy: never
+    build:
+      context: .
+      dockerfile: upgrade.Dockerfile
+    container_name: unifi-protect
+    hostname: UNVR
+    # Core rewrites the 127.0.1.1 entry when the console is named. Retain
+    # Docker's UTS name separately so sudo and service hooks don't stall on DNS.
+    extra_hosts:
+      - UNVR:127.0.0.1
+      - console-local:127.0.1.1
+    network_mode: host
+    # Host networking gives Protect LAN discovery and the correct LAN IP.
+    # Keep the host isolated. unvr.slice allows only local and approved traffic.
+    cgroup_parent: unvr.slice
+    cgroup: private
+    cap_add: [SYS_ADMIN, DAC_READ_SEARCH, SYS_NICE]
+    security_opt: [apparmor=unconfined]
+    environment:
+      container: docker
+      STORAGE_DISK: /dev/sda
+    # Make only the container's cgroup subtree writable. No raw disk or
+    # host cgroup binds. All PostgreSQL migration and setup hooks treat a
+    # symlink at /data/postgresql as internal storage. Never use /ssd1 here:
+    # the recorder would see a second disk in the container's writable layer.
+    command:
+      - /bin/bash
+      - -ec
+      - |
+        mountpoint -q /srv
+        mountpoint -q /data
+        if [[ $${UNVR_VIDEO_NFS:-0} == 1 ]]; then
+          for path in /srv /srv/unifi-protect/video; do
+            findmnt -n -M "$$path" -t nfs4 -o OPTIONS | grep -Eq '(^|,)vers=4[.]1(,|$$)' || {
+              echo "Missing NFSv4.1 mount at $$path; refusing to record locally" >&2
+              exit 1
+            }
+          done
+          for path in /srv/{ai-feature-console,ds,ms,ulp-go,unifi-core,unifi-protect}; do
+            findmnt -rn -M "$$path" -t ext4 >/dev/null || {
+              echo "Missing local service directory at $$path" >&2
+              exit 1
+            }
+          done
+        fi
+        mount -o remount,rw /sys/fs/cgroup
+        mkdir -p /data/unifi-core/config/http
+        # Core already rotates all *.log files here; overlapping rules abort logrotate.
+        if grep -qF '/var/log/postgresql/*.log {' /etc/logrotate.d/postgresql-common; then
+          rm -f /etc/logrotate.d/postgresql-14-protect
+        fi
+        if [[ ! -d /srv/unifi-protect/video ]]; then
+          install -d -m 0775 -g unifi-streaming /srv/unifi-protect/video
+        fi
+        if [[ ! -e /data/postgresql && ! -L /data/postgresql ]]; then
+          mkdir -p /data/local-db
+          ln -s local-db /data/postgresql
+        fi
+        [[ -L /data/postgresql && -d /data/local-db && /data/postgresql -ef /data/local-db ]] || {
+          echo 'Expected /data/postgresql to point to /data/local-db; check the local DB before starting' >&2
+          exit 1
+        }
+        exec /lib/systemd/systemd
+    tmpfs:
+      - /run
+      - /run/lock
+      - /tmp
+    volumes:
+      - type: bind
+        source: /srv/unvr/media/srv
+        target: /srv
+        bind: {create_host_path: false}
+      - type: bind
+        source: /srv/unvr/data
+        target: /data
+        bind: {create_host_path: false}
+      - type: bind
+        source: /srv/unvr/persistent
+        target: /persistent
+        bind: {create_host_path: false}
+    tty: true
+    stop_grace_period: 2m
+    restart: unless-stopped
+    logging:
+      driver: local
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - |
+          for svc in unifi-core unifi-protect unifi-user-assets nginx msr ms msp mst ds; do
+            systemctl is-active --quiet "$$svc" || exit 1
+          done
+          curl -kfsS --max-time 5 https://127.0.0.1/ -o /dev/null
+      start_period: 9m
+      interval: 30s
+      timeout: 10s
+      retries: 3

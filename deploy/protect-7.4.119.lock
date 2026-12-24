@@ -1,0 +1,11 @@
+e646e45b08819b7f680b5620577706ee9b3af6802c39b0daedb44e32dd50f9a1 unifi-protect https://fw-download.ubnt.com/data/unifi-protect/4c2e-uos-deb11-arm64-7.4.119-6b5ddaad-1e65-51b2-8e99-3d8202f0278c.deb
+13a61f05fa09b96a59ab26f2b07eaeeb93beac56d856f6b4d2a7f4ab6ecff30f ai-feature-console https://fw-download.ubnt.com/data/ai-feature-console/2350-uos-deb11-arm64-1.11.4-642f004c-89e4-415c-b64a-c218a93b9023.deb
+bd813e08c8f17f0ad80968b4efea3e8fa52ac2713cea3d6ef9e39a1510522332 ai-feature-controller https://fw-download.ubnt.com/data/ai-feature-controller/e6fe-uos-deb11-arm64-2.1.8-e5a08f9a-dc38-4fc8-b47f-533309aeed11.deb
+105b7f1b80c694b385f9c863f0fd4511f7343671e4491ebe8a2e0cece0c82adb ds https://fw-download.ubnt.com/data/ds/4872-uos-deb11-arm64-7.4.14-67ba1e56-720d-5997-bf93-cec5c50ec0aa.deb
+205c7e779cc0f6317de989e00af8a295ec46fa35e60b1cacd78ee09124de2393 ms https://fw-download.ubnt.com/data/ms/eac4-uos-deb11-arm64-5.1.329-8bec37e7-5705-5e58-a8c7-3f0eb5d6f5ad.deb
+727e0b4c6eaaf70051cbaa078303dae5c8fc592483c97ed20782311649588f5b msp https://fw-download.ubnt.com/data/msp/f797-uos-deb11-arm64-5.1.329-827b79e1-e46c-5c35-a7d5-2196653848d7.deb
+cf70e9b862e9ca708a9ccb15fc7d2554fb7a0e1109375ea359d261c85db22e70 msr https://fw-download.ubnt.com/data/msr/c2fc-uos-deb11-arm64-5.1.329-9b4ce084-ef8e-55b2-93b4-2d2fa08506b7.deb
+108e7cf04425ff389b69bc41c6911c633b0a9578042b7978b8755302788b2ce5 mst https://fw-download.ubnt.com/data/mst/dcb1-uos-deb11-arm64-5.1.329-90a8d8c9-cb12-5f0f-b058-33878e219cf4.deb
+67dfdec09854bf57157f35dfa25f0dab7938a1ed2cd3114bdf6d9513e39c7bfd protect-verify https://fw-download.ubnt.com/data/protect-verify/50ff-uos-deb11-arm64-2.2.0-c2e0e34d-a782-554c-87e0-02bca291a5f8.deb
+9f221bad2bf048bafed4a0f54e11e29b2183321510908dd064d24cd1228f36b9 unifi-face-shared-lib https://fw-download.ubnt.com/data/unifi-face-shared-lib/0ade-uos-deb11-arm64-1.1.3-78c66eb2-c740-5634-adb1-4e40229dbc38.deb
+b2f2bf968b5d0f0ec900c71beb786df3d3a454cdf58957892686778487aa92b6 unifi-user-assets https://fw-download.ubnt.com/data/unifi-user-assets/c697-uos-deb11-arm64-0.6.30-c435989e-289b-5c13-80f7-94e8032f9c2d.deb

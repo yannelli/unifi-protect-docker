@@ -1,0 +1,13 @@
+[Unit]
+Description=Local sparse test volume for Protect recordings
+Before=docker.service
+RequiresMountsFor=/srv/unvr/media.ext4
+
+[Mount]
+What=/srv/unvr/media.ext4
+Where=/srv/unvr/media
+Type=ext4
+Options=loop,nodev,nosuid,noexec,noatime
+
+[Install]
+WantedBy=local-fs.target

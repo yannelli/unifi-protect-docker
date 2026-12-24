@@ -1,0 +1,10 @@
+[Unit]
+Description=UniFi Protect - isolated recorder lab
+
+[Slice]
+# The host-specific LAN allowlist goes in unvr.slice.d/lan.conf.
+IPAddressDeny=any
+IPAddressAllow=localhost link-local multicast 255.255.255.255/32
+
+[Install]
+WantedBy=multi-user.target

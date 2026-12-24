@@ -1,0 +1,15 @@
+# Upgrade-only override for the existing UNVR4 console. Use after a stopped
+# backup of the previous database, local trees and matching recording archive.
+services:
+  unifi-protect:
+    image: local/unifi-protect:6.1.7-7.4.119
+    build:
+      context: .
+      dockerfile: console.Dockerfile
+    entrypoint: [/usr/local/sbin/require-console-data]
+    configs:
+      - source: protect-ubv-nfs
+        target: /etc/systemd/system/unifi-protect.service.d/ubv-nfs.conf
+configs:
+  protect-ubv-nfs:
+    file: ./deploy/ubv-nfs-protect.conf

@@ -1,0 +1,11 @@
+**
+!files/etc/systemd/**
+!files/usr/**
+!files/sbin/**
+!deploy/ubv-nfs.c
+!deploy/ubv-nfs.conf
+!deploy/protect-7.4.119-deb13.lock
+!deploy/console-integration.py
+!deploy/require-console-data.sh
+!firmware/cache/unvr-6.1.7.bin
+!firmware/cache/6.1.7/packages/*.deb

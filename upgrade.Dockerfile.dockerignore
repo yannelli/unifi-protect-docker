@@ -1,0 +1,5 @@
+**
+!deploy/protect-7.4.119.lock
+!deploy/ubv-nfs.c
+!deploy/ubv-nfs.conf
+!firmware/cache/7.4.119/*.deb

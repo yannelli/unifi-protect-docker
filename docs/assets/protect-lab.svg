@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="288" viewBox="0 0 1200 288" role="img" aria-labelledby="title desc">
+  <title id="title">Protect in Docker — unofficial UniFi Protect lab</title>
+  <desc id="desc">A camera lens inside a shield. A camera sends video to a recorder with a playback timeline.</desc>
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.55" fill="#2e4866"/></pattern>
+  </defs>
+  <rect width="1200" height="288" rx="24" fill="#0d2038"/>
+  <rect x="765" y="16" width="411" height="256" rx="16" fill="url(#dots)"/>
+  <g transform="rotate(-10 118 144)">
+    <path d="M118 64Q144 82 179 88V135Q179 190 118 222Q57 190 57 135V88Q92 82 118 64Z" fill="#7db5ff"/>
+    <path d="M57 115H179V135Q179 190 118 222Q57 190 57 135Z" fill="#67ebc8"/>
+    <circle cx="118" cy="138" r="43" fill="#0d2038"/>
+    <circle cx="118" cy="138" r="29" fill="none" stroke="#7db5ff" stroke-width="6"/>
+    <circle cx="118" cy="138" r="14" fill="#67ebc8"/>
+    <circle cx="130" cy="125" r="7" fill="#f5faff"/>
+  </g>
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+    <text x="213" y="147" font-size="56" font-weight="700" letter-spacing="-2.5" fill="#f5faff">Protect in Docker</text>
+    <text x="217" y="199" font-size="28" fill="#c8d9ef">Unofficial UniFi Protect lab on ARM64</text>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+    <path d="M899 141H970M956 127L970 141L956 155" stroke="#67ebc8"/>
+    <path d="M816 146V189H786M786 170V208" stroke="#7db5ff"/>
+    <g transform="rotate(17 832 123)" fill="#0d2038">
+      <rect x="781" y="95" width="98" height="58" rx="16" stroke="#f5faff"/>
+      <ellipse cx="872" cy="124" rx="15" ry="29" stroke="#f5faff"/>
+      <ellipse cx="874" cy="124" rx="5" ry="13" fill="#67ebc8"/>
+      <path d="M798 115h20" stroke="#7db5ff"/>
+    </g>
+    <rect x="992" y="85" width="151" height="112" rx="13" fill="#0d2038" stroke="#f5faff"/>
+    <path d="M1056 109V150L1088 129Z" fill="#7db5ff" stroke="#7db5ff" stroke-width="4"/>
+    <path d="M1011 174H1124" stroke="#2e4866"/>
+    <path d="M1011 174H1084" stroke="#67ebc8"/>
+    <circle cx="1084" cy="174" r="7" fill="#67ebc8"/>
+  </g>
+</svg>

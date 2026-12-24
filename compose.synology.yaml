@@ -1,0 +1,47 @@
+# MSR records under video/ but uses statfs(/srv) for retention. Both must
+# see the same quota. recorder-root/ holds only empty mount points; overlay
+# each service directory with its original ext4 tree, then mount the video.
+services:
+  unifi-protect:
+    environment:
+      UNVR_VIDEO_NFS: '1'
+    volumes:
+      - type: volume
+        source: synology-video
+        target: /srv
+        volume: {nocopy: true, subpath: recorder-root}
+      - type: bind
+        source: /srv/unvr/media/srv/ai-feature-console
+        target: /srv/ai-feature-console
+        bind: {create_host_path: false}
+      - type: bind
+        source: /srv/unvr/media/srv/ds
+        target: /srv/ds
+        bind: {create_host_path: false}
+      - type: bind
+        source: /srv/unvr/media/srv/ms
+        target: /srv/ms
+        bind: {create_host_path: false}
+      - type: bind
+        source: /srv/unvr/media/srv/ulp-go
+        target: /srv/ulp-go
+        bind: {create_host_path: false}
+      - type: bind
+        source: /srv/unvr/media/srv/unifi-core
+        target: /srv/unifi-core
+        bind: {create_host_path: false}
+      - type: bind
+        source: /srv/unvr/media/srv/unifi-protect
+        target: /srv/unifi-protect
+        bind: {create_host_path: false}
+      - type: volume
+        source: synology-video
+        target: /srv/unifi-protect/video
+        volume: {nocopy: true, subpath: video}
+volumes:
+  synology-video:
+    driver: local
+    driver_opts:
+      type: nfs
+      o: addr=${NFS_SERVER:?Set NFS_SERVER to your NAS IPv4 address},nfsvers=4.1,proto=tcp,rw,hard,noatime,nosuid,nodev,noexec
+      device: ":${NFS_EXPORT:?Set NFS_EXPORT to an absolute export path}"
